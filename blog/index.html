@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muhammed Furkan Daş</title>
+<link rel="icon" type="image/png" href="resimler/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#262626;--soft:#6b6b6b;--line:#e2e2e2;--accent:#4a4a4a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{font-size:clamp(16px,.5vw + 12px,26px);scrollbar-gutter:stable;scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.7 Literata,Georgia,serif}
+.wrap{max-width:60rem;margin:auto;padding:1.5rem}
+nav{position:relative;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.75rem 1.25rem;background:#f4f4f4;border:1px solid #d6d6d6;border-radius:4px;box-sizing:border-box;width:min(60rem,100% - 3rem);margin:1.5rem auto 0}
+nav div{flex:1;display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.75rem}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+.logo-link{flex:none;display:block;line-height:0}
+.logo{width:4rem;height:4rem;margin:-.6rem;object-fit:contain}
+.menu-btn{flex:none;width:2.8rem;height:2.8rem;display:grid;align-content:center;justify-items:center;gap:.3rem;padding:0;margin-left:auto;background:transparent;border:1px solid #d6d6d6;border-radius:4px;cursor:pointer}
+.menu-btn span{display:block;width:1.3rem;height:2px;background:var(--ink)}
+.menu-btn:hover{background:#ebebeb}
+.menu-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.menu-panel{position:absolute;left:0;right:0;top:calc(100% + .5rem);z-index:20;display:flex;flex-direction:column;padding:.4rem;background:#fff;border:1px solid #d6d6d6;border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.menu-panel a{padding:.55rem .8rem;border-radius:3px;text-decoration:none}
+.menu-panel a:hover{background:#f4f4f4}
+.menu-panel a.indir{display:flex;align-items:center;justify-content:flex-start;gap:.5rem}
+.menu-panel a.indir svg{width:1.05em;height:1.05em;flex:none;color:var(--soft)}
+#yazilar{min-height:70vh}
+footer{text-align:center;font-style:italic}
+img{max-width:100%}
+.wrap{overflow-wrap:anywhere}
+@media (max-width:34rem){
+  body{font-size:1rem}
+  .wrap{padding:1rem}
+  nav{width:calc(100% - 2rem);margin-top:1rem;padding:.5rem}
+  nav div{gap:0 1rem}
+  nav a{padding:.35rem 0;font-size:.95rem}
+  header{gap:1.5rem;padding:1.5rem 0}
+  figure{width:min(13rem,70%);box-sizing:border-box}
+  section{padding:1.75rem 0}
+  summary{padding:.35rem 0}
+  .logo{width:3.4rem;height:3.4rem;margin:-.3rem}
+}
+a{color:var(--accent);text-underline-offset:.2em}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h2,h3,summary{font-family:Literata,Georgia,serif;line-height:1.2}
+h1{font-size:clamp(2.8rem,11vw,5rem);margin:4rem 0 1rem;letter-spacing:-.02em}
+h2{font-size:1.7rem;margin:0 0 1rem}
+h3{margin:0;font-size:1.2rem}
+header{display:flex;gap:2rem;align-items:flex-start;padding:3rem 0}
+header>div{flex:1}
+figure{margin:0;width:17rem;flex:none;padding:.5rem;border:4px double #9a9a9a;}
+figure svg,figure img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background-color: #b3b3b3;}
+@media (max-width:34rem){header{flex-direction:column}figure{align-self:center;}}
+[hidden]{display:none!important}
+section{border-top:1px solid var(--line);padding:2.5rem 0}
+.is{margin-bottom:1.75rem}
+p{margin:.4rem 0}
+small{color:var(--soft)}
+details{margin-bottom:1.25rem}
+summary{cursor:pointer;font-size:1.2rem;font-weight:700}
+footer{border-top:1px solid var(--line);padding-top:1.5rem;color:var(--soft)}
+
+.ic{width:1.2em;height:1.2em;vertical-align:-.25em;margin-right:.6rem;color:var(--soft)}
+
+/* Animasyonlar */
+.menu-btn span{transition:transform .25s ease,opacity .2s ease}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(calc(.3rem + 2px)) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(calc(-.3rem - 2px)) rotate(-45deg)}
+.menu-panel{animation:menuAc .22s ease-out}
+.menu-panel a{transition:background-color .15s ease,padding-left .15s ease}
+.menu-panel a:hover{padding-left:1.1rem}
+@keyframes menuAc{from{opacity:0;transform:translateY(-.5rem)}to{opacity:1;transform:none}}
+details>summary{transition:color .15s ease,padding-left .2s ease}
+details>summary:hover{padding-left:.3rem}
+details[open]>summary{padding-left:0}
+details[open]>*:not(summary){animation:yaziAc .35s ease-out both}
+details[open]>small{animation-delay:.03s}
+details[open]>p{animation-delay:.08s}
+@keyframes yaziAc{from{opacity:0;transform:translateY(-.5rem)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="#ana" class="logo-link" aria-label="Ana sayfa"><img class="logo" src="resimler/logo.png" alt="Logo"></a>
+
+  <div><a href="#ana">Ana sayfa</a><a href="#hakkimda">Hakkımda</a><a href="#yaptiklarim">Projelerim</a><a href="#yazilar">Yazılar</a><a href="#iletisim">İletişim</a></div>
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="menuPanel"><span></span><span></span><span></span></button>
+  <!--<a href="...">-->
+  <div class="menu-panel" id="menuPanel" hidden>
+    <a class="indir" href="cv.pdf" download="Muhammed-Furkan-Das-CV.pdf" aria-label="CV / Özgeçmiş (indir)"><span>CV / Özgeçmiş</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></a>
+    <a href="#misyon">Misyonum ve duruşum</a>
+  </div>
+</nav>
+<div class="wrap">
+
+<header id="hakkimda">
+  <div>
+    <h2>Hakkımda</h2>
+    <p>Muhammed Furkan Daş, Hatay'da dünyaya gelmiştir. Aslen Gazianteplidir. Çocukluk yıllarından itibaren mühendislik, teknoloji ve proje geliştirme alanlarına ilgi duymuş, teknik sistemlerin çalışma prensiplerini anlamaya, yeni şeyler üretmeye ve karşılaştığı problemlere çözüm bulmaya meraklı olmuştur.</p>
+<p>14 yaşından itibaren yazılım ve programlama alanında kendini geliştirmeye başlamıştır. Bu süreçte bilgisayar bilimlerine, yazılım geliştirmeye ve teknolojik projelere olan ilgisi giderek artmıştır. Yazılım mühendisliğinin yanı sıra elektronik ve robotik sistemlere de ilgi duymuş; farklı mühendislik disiplinlerinin bir araya geldiği projelere yönelik merak geliştirmiştir.</p>
+<p>Eğitimini Karabük Üniversitesi Yazılım Mühendisliği Bölümünde sürdürmektedir. Mühendislik alanındaki bilgi ve becerilerini geliştirmeyi, teorik bilgiyi uygulamalı projelerle birleştirmeyi ve teknoloji alanında özgün çalışmalar ortaya koymayı hedeflemektedir.</p>
+  </div>
+  <figure>
+    <img src="resimler/ben.png" alt="Fotoğrafım">
+  </figure>
+</header>
+
+<main>
+<section id="yaptiklarim" class="sayfa" hidden>
+  <h2>Projelerim</h2>
+  <!-- Yeni iş eklemek için bir <details> bloğunu kopyala, href'e repo linkini yaz -->
+  <!-- <details><summary>[birinci proje]</summary><small>[Yıl]</small><p>[daha yeni başlıyoruz]</p>
+<p><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><a href="https://github.com/KingTakeoo" target="_blank" rel="noopener">Repoyu gör</a></p></details>
+  <details><summary>[ikinci proje]</summary><small>[Yıl]</small><p>[daha yeni başlıyoruz]</p>
+<p><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><a href="https://github.com/KingTakeoo" target="_blank" rel="noopener">Repoyu gör</a></p></details>-->
+</section>
+
+<section id="yazilar">
+  <h2>Yazılar</h2>
+  <details><summary>Mühendislik 1. yıldan notlar</summary><small>[23.12.2026]</small><p>Yapay zekânın bu denli hızlı geliştiği bir dönemde, geleceğe dair binbir türlü tedirginlikle tercih ettiğim Yazılım Mühendisliği bölümünü okumaya karar verdim. Bugün mühendislik eğitimimin ilk yılındayım.</p>
+<p>Yazılıma olan ilgim ve merakım 14 yaşımda başladı. Bir gün oyun oynarken aklıma basit bir soru takıldı: "Oyunlar nasıl çalışır?" Her şey o soruyla başladı ve yazılım teknolojisiyle o an tanıştım.</p>
+<p>İlerleyen yıllarda bu merak giderek arttı. 16-17 yaşlarımda internet sitelerini incelemeye, çalışma mantıklarını tersine mühendislikle çözmeye başladım. Ardından C programlama dili, python  ve algoritmalarla ilgilenmeye başladım. İlk programlarımın büyük bir kısmını da bu dönemde yazdım.</p>
+<p>Sektörün bu hâli ve yapay zekânın üstel gelişmesi beni sadece mesleğim açısından değil, insanlık olarak da tedirgin etmekte. Artık yakın gelecekte hayatlarımızı emanet edeceğimiz bu teknoloji adım adım insanlığın yerini almakta ve her ne kadar olumsuz yönleri olsa da insanlık tarihinde yeni bir çağı başlattığını düşünmekteyim. Artık meselenin insan ufkunu yükseltmekte olduğunu düşünüyorum.</p></details>
+  <details><summary>Ai ve İnsan</summary><small>[24.12.2026]</small><p>Neden Yapay Zekâ Kullanıyoruz?</p>
+<p>Bu siteyi yapay zekâ desteğiyle yaptım. İnsanlar artık ödevlerini, sunumlarını ve sınavlarını ona yaptırıyor. Yeni çağımızın başında, her insanın yanındaki en zeki dost olan yapay zekâyı edindik ve yakın zamandaki gelişmelerle artık bizden de zeki...</p>
+<p>Bu yazıyı ben yazıyorum. Belki de anlık olarak insan eliyle üretilmiş son metinleri yazıyorum. Ancak bu metinleri yine yapay zekâya düzenleteceğim. Bu siteye giren insanlar belki de siteyi okumayacak bile; bağlantıyı yapay zekâya atıp "Özetle." diyecekler.</p>
+<p>Günümüzde bir şey yapay zekânın elinden geçmeden önümüze gelmez oldu. Ben bu teknolojiye karşı değilim ancak tüm sistemlerimizin de bu temelde kurulmasına, insanın tamamen devre dışı kalmasına karşıyım.</p>
+<p>Ne kadar üzülsek de yapay zekâ elbet bir gün insanın yerini alacak. Bu gelecekten korkmuyor değilim ama hazırlığımı da şimdiden yapmaya çalışıyorum.</p>
+<p>Aslında yapay zekâ, gerçekten becerikli insanların elinde önem kazanıyor; değeri de onların elinde daha iyi anlaşılıyor. Günümüzde elle yapabileceğimiz küçük işler (bu siteyi açmak gibi) yapay zekâ tarafından yapılsa da zamanla dünyadaki önemli ve kritik işlerdeki rolü üstel olarak artmaktadır.</p>
+<p>Yapay zekâyı iş yapıcı olarak değil, insanın performansını 10 insanın gücüne çıkarabilecek bir performans artırıcı araç olarak görmekteyim. Ancak yakın zamanda bahsettiğim üstel büyüme öyle bir hâle gelecek ki tıpta peş peşe hastalıkların tedavilerini, matematikte çözülmemiş problemleri, astronomide ise henüz anlayamadığımız meseleleri açıklayabilecek bir seviyeye ulaşacak.</p>
+<p>Ama sorun şu: Biz bunları anlayabilecek miyiz?</p>
+<p>Riemann olaylarından sonra kendime bunu sormaya başladım. Artık dünyanın en zeki canlısı biz değil miyiz? Gelecekte bizi neyin beklediğini bilmiyorum ama korkunç olayların yaşanacağını biliyorum. Kanserin tedavisi bulunacak, kara deliklerin gizemi çözülecek. Ama bunları biz mi yapacağız, yoksa yapay zekânın verdiği talimatlara uyan canlılar mı olacağız?</p></details>
+  <!-- <details><summary>[dördüncü yazı]</summary><small>[Tarih]</small><p>[gelecek..]</p></details>
+  <details><summary>[beşinci yazı]</summary><small>[Tarih]</small><p>[gelecek..]</p></details>-->
+</section>
+<section id="iletisim" class="sayfa" hidden>
+  <h2>İletişim</h2>
+  <!-- Adresleri kendi bilgilerinle değiştir -->
+  <p><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg><a href="https://mail.google.com/mail/?view=cm&fs=1&to=furkandas1922@gmail.com">furkandas1922@gmail.com</a></p>
+  <p><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><a href="https://github.com/KingTakeoo" target="_blank" rel="noopener">KingTakeoo</a></p>
+  <p><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><a href="https://www.linkedin.com/in/muhammed-furkan-da%C5%9F-14b327440/" target="_blank" rel="noopener">Muhammed Furkan Daş</a></p>
+</section>
+<section id="misyon" class="sayfa" hidden>
+  <h2>Misyonum ve duruşum</h2>
+  <p>[Neye inandığını, neyi hedeflediğini ve nasıl bir mühendis olmak istediğini yaz.]</p>
+</section>
+</main>
+
+
+<footer><p>“[Yeni dünya beni daha iyi olmaya zorluyor]”</p></footer>
+
+</div>
+<script>
+function goster(){
+  var id=location.hash.slice(1);
+  var hedef=document.getElementById(id);
+  var ayri=!!hedef && hedef.classList.contains('sayfa');
+  document.querySelector('header').hidden=ayri;
+  document.getElementById('yazilar').hidden=ayri;
+  document.querySelectorAll('.sayfa').forEach(function(sf){ sf.hidden = sf!==hedef; });
+  if(ayri||!hedef) scrollTo(0,0); else hedef.scrollIntoView();
+}
+addEventListener('hashchange',goster);
+goster();
+var mBtn=document.getElementById('menuBtn'), mPanel=document.getElementById('menuPanel');
+function menuAyarla(ac){
+  mPanel.hidden=!ac;
+  mBtn.setAttribute('aria-expanded',ac);
+  mBtn.setAttribute('aria-label',ac?'Menüyü kapat':'Menüyü aç');
+}
+mBtn.addEventListener('click',function(e){e.stopPropagation();menuAyarla(mPanel.hidden);});
+document.addEventListener('click',function(e){if(!mPanel.hidden&&!mPanel.contains(e.target))menuAyarla(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!mPanel.hidden){menuAyarla(false);mBtn.focus();}});
+mPanel.addEventListener('click',function(e){if(e.target.closest('a'))menuAyarla(false);});
+</script>
+</body>
+</html>
